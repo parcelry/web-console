@@ -1,0 +1,15 @@
+{
+  "short_name": "Parcelry",
+  "name": "Parcelry Console",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#1f3a5f",
+  "background_color": "#f4f6f9"
+}
