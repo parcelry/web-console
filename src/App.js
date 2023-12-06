@@ -1,10 +1,31 @@
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
+import Nav from './components/Nav';
+import Login from './pages/Login';
+import { isLoggedIn } from './services/api';
+
+function Private({ children }) {
+  if (!isLoggedIn()) {
+    return <Navigate to="/login" replace />;
+  }
+  return (
+    <React.Fragment>
+      <Nav />
+      <main className="App-main">{children}</main>
+    </React.Fragment>
+  );
+}
 
 function App() {
   return (
-    <div className="App-main">
-      <h1>Parcelry Console</h1>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/" element={<Private><p>Signed in.</p></Private>} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

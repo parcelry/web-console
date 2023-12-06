@@ -10,11 +10,13 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 You need Node 18 and a running core-api.
 
 ```sh
+cp .env.example .env.local
 yarn install
 yarn start
 ```
 
-The app opens on http://localhost:3000.
+The app opens on http://localhost:3000 and talks to the API configured in
+`REACT_APP_API_URL`.
 
 ## Available scripts
 
