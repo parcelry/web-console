@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
 import Nav from './components/Nav';
 import Login from './pages/Login';
+import Orders from './pages/Orders';
 import { isLoggedIn } from './services/api';
 
 function Private({ children }) {
@@ -22,7 +23,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Login />} />
-        <Route path="/" element={<Private><p>Signed in.</p></Private>} />
+        <Route path="/" element={<Private><Orders /></Private>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
