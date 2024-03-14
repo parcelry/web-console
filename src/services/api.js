@@ -1,28 +1,35 @@
 import axios from 'axios';
+import { getToken, setToken, clearToken, parseToken } from '../utils/auth';
 
-// Session cookie based for now, core-api sets it on login.
 const api = axios.create({
   baseURL: process.env.REACT_APP_API_URL || 'http://localhost:8000',
-  withCredentials: true,
 });
 
-let loggedIn = window.localStorage.getItem('loggedIn') === '1';
-
+api.interceptors.request.use((config) => {
+  const token = getToken();
+  if (token) {
+    config.headers.Authorization = 'Bearer ' + token;
+  }
+  return config;
+});
 export function isLoggedIn() {
-  return loggedIn;
+  return Boolean(getToken());
+}
+
+export function getRole() {
+  const claims = parseToken(getToken());
+  return claims ? claims.role : null;
 }
 
 export function login(email, password) {
   return api.post('/v1/auth/login', { email, password }).then((r) => {
-    loggedIn = true;
-    window.localStorage.setItem('loggedIn', '1');
+    setToken(r.data.access_token);
     return r.data;
   });
 }
 
 export function logout() {
-  loggedIn = false;
-  window.localStorage.removeItem('loggedIn');
+  clearToken();
 }
 
 export function getErrorMessage(error, fallback) {
