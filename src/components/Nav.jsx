@@ -13,6 +13,7 @@ class Nav extends React.Component {
       <nav className="App-nav">
         <strong>Parcelry</strong>
         <Link to="/">Orders</Link>
+        <Link to="/products">Products</Link>
         <span className="spacer" />
         <button type="button" onClick={this.handleLogout}>
           Sign out
