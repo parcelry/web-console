@@ -29,7 +29,7 @@ class Products extends React.Component {
     const f = this.state.form;
     const body = {
       name: f.name,
-      unit_price_cents: Math.round(parseFloat(f.price) * 100),
+      unit_price_cents: Math.round(parseFloat(String(f.price).replace(',', '.')) * 100),
       currency: f.currency || 'EUR',
       weight_grams: parseInt(f.weight_grams, 10),
       length_mm: parseInt(f.length_mm, 10),
