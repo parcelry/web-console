@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.0 (2024-04-23)
+
+- Products: list, create, edit.
+- Login moved to JWT (`/v1/auth/login`); cookie sessions removed.
+
 ## 1.0.0 (2024-02-13)
 
 - First release: login, orders list, order detail.
