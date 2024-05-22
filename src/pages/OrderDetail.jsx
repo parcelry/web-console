@@ -16,6 +16,10 @@ class OrderDetailView extends React.Component {
       .get('/v1/orders/' + id)
       .then((r) => this.setState({ loading: false, order: r.data }))
       .catch((err) => this.setState({ loading: false, error: getErrorMessage(err, 'Could not load the order.') }));
+    api
+      .get('/v1/orders/' + id + '/events')
+      .then((r) => this.setState({ events: r.data.items }))
+      .catch(() => {});
   };
 
   render() {
@@ -60,6 +64,14 @@ class OrderDetailView extends React.Component {
           <br />
           {order.ship_to.postal_code} {order.ship_to.city}, {order.ship_to.country}
         </p>
+        <h3>Timeline</h3>
+        <ul>
+          {events.map((ev) => (
+            <li key={ev.id}>
+              {formatDateTime(ev.created_at)} - {ev.message}
+            </li>
+          ))}
+        </ul>
       </div>
     );
   }
