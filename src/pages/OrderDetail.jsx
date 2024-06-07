@@ -22,6 +22,14 @@ class OrderDetailView extends React.Component {
       .catch(() => {});
   };
 
+  cancel = () => {
+    if (!window.confirm('Cancel this order?')) return;
+    api
+      .post('/v1/orders/' + this.props.id + '/cancel', {})
+      .then(this.load)
+      .catch((err) => window.alert(getErrorMessage(err, 'Could not cancel the order.')));
+  };
+
   render() {
     const { loading, error, order, events } = this.state;
     if (loading) return <p>Loading...</p>;
@@ -36,6 +44,13 @@ class OrderDetailView extends React.Component {
           {order.order_number} ({order.status})
         </h2>
         <p>Created {formatDateTime(order.created_at)}</p>
+        {cancellable && (
+          <p>
+            <button type="button" onClick={this.cancel}>
+              Cancel order
+            </button>
+          </p>
+        )}
         <table className="table">
           <thead>
             <tr>
