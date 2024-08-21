@@ -14,6 +14,7 @@ class Nav extends React.Component {
         <strong>Parcelry</strong>
         <Link to="/">Orders</Link>
         <Link to="/products">Products</Link>
+        <Link to="/customers">Customers</Link>
         <span className="spacer" />
         <button type="button" onClick={this.handleLogout}>
           Sign out

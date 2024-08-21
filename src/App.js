@@ -6,6 +6,7 @@ import Login from './pages/Login';
 import Orders from './pages/Orders';
 import OrderDetail from './pages/OrderDetail';
 import Products from './pages/Products';
+import Customers from './pages/Customers';
 import { isLoggedIn } from './services/api';
 
 function Private({ children }) {
@@ -28,6 +29,7 @@ function App() {
         <Route path="/" element={<Private><Orders /></Private>} />
         <Route path="/orders/:id" element={<Private><OrderDetail /></Private>} />
         <Route path="/products" element={<Private><Products /></Private>} />
+        <Route path="/customers" element={<Private><Customers /></Private>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
