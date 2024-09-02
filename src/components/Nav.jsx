@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { logout } from '../services/api';
+import { logout, getRole } from '../services/api';
 
 class Nav extends React.Component {
   handleLogout = () => {
@@ -9,12 +9,13 @@ class Nav extends React.Component {
   };
 
   render() {
+    const staff = getRole() === 'staff';
     return (
       <nav className="App-nav">
         <strong>Parcelry</strong>
         <Link to="/">Orders</Link>
         <Link to="/products">Products</Link>
-        <Link to="/customers">Customers</Link>
+        {staff && <Link to="/customers">Customers</Link>}
         <span className="spacer" />
         <button type="button" onClick={this.handleLogout}>
           Sign out
