@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.0 (2024-09-05)
+
+- Customers admin for staff.
+- Role-aware navigation (staff vs merchant).
+
 ## 2.1.0 (2024-06-12)
 
 - Order timeline, cancel order.
