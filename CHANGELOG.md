@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.1.0 (2024-11-19)
+
+- API keys page.
+- Sign out and return to the login page when the API answers 401.
+
 ## 3.0.0 (2024-09-05)
 
 - Customers admin for staff.
