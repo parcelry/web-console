@@ -8,6 +8,7 @@ import OrderDetail from './pages/OrderDetail';
 import Products from './pages/Products';
 import Customers from './pages/Customers';
 import ApiKeys from './pages/ApiKeys';
+import Inventory from './pages/Inventory';
 import { isLoggedIn } from './services/api';
 
 function Private({ children }) {
@@ -30,6 +31,7 @@ function App() {
         <Route path="/" element={<Private><Orders /></Private>} />
         <Route path="/orders/:id" element={<Private><OrderDetail /></Private>} />
         <Route path="/products" element={<Private><Products /></Private>} />
+        <Route path="/inventory" element={<Private><Inventory /></Private>} />
         <Route path="/customers" element={<Private><Customers /></Private>} />
         <Route path="/api-keys" element={<Private><ApiKeys /></Private>} />
         <Route path="*" element={<Navigate to="/" replace />} />

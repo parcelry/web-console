@@ -15,6 +15,7 @@ class Nav extends React.Component {
         <strong>Parcelry</strong>
         <Link to="/">Orders</Link>
         <Link to="/products">Products</Link>
+        <Link to="/inventory">Inventory</Link>
         {staff && <Link to="/customers">Customers</Link>}
         <Link to="/api-keys">API keys</Link>
         <span className="spacer" />
