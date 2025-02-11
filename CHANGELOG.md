@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.2.0 (2025-02-11)
+
+- Inventory: stock table, receive stock and adjustments for staff.
+
 ## 3.1.0 (2024-11-19)
 
 - API keys page.
