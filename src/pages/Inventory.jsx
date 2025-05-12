@@ -1,8 +1,8 @@
 import React from 'react';
 import api, { getRole, getErrorMessage } from '../services/api';
 
-// Inventory has its own service; in production nginx routes /inventory/ to it.
-const INVENTORY_URL = process.env.REACT_APP_INVENTORY_URL || '/inventory';
+// Inventory has its own service; nginx and the dev server route /api/inventory/ to it.
+const INVENTORY_URL = import.meta.env.VITE_INVENTORY_URL || '/api/inventory';
 
 class Inventory extends React.Component {
   state = {
