@@ -1,5 +1,7 @@
 import moment from 'moment'
 
+// Date helpers for the older screens.
+
 export function formatDate(value) {
   if (!value) return '-'
   const m = moment.utc(value)

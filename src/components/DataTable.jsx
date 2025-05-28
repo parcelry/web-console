@@ -13,7 +13,7 @@ class DataTable extends React.Component {
   render() {
     const { columns, rows, rowKey, emptyText, onRowClick } = this.props
     if (!rows || rows.length === 0) {
-      return <p>{emptyText || 'Nothing to show'}</p>
+      return <div className="state state-text">{emptyText || 'Nothing to show'}</div>
     }
     return (
       <table className="table">

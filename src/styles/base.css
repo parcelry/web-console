@@ -1,0 +1,173 @@
+:root {
+  --navy-900: #14263f;
+  --navy-800: #1f3a5f;
+  --navy-700: #2a4b78;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-50: #eff5ff;
+
+  --gray-900: #1a2230;
+  --gray-700: #3d4a5c;
+  --gray-500: #6b778a;
+  --gray-300: #cdd4de;
+  --gray-200: #e2e7ee;
+  --gray-100: #eef1f5;
+  --gray-50: #f4f6f9;
+  --white: #fff;
+
+  --green-700: #15803d;
+  --green-50: #e8f6ee;
+  --amber-700: #a16207;
+  --amber-50: #fdf4dc;
+  --red-700: #b91c1c;
+  --red-600: #dc2626;
+  --red-50: #fdecec;
+  --purple-700: #6d28d9;
+  --purple-50: #f1ebfd;
+
+  --radius: 6px;
+  --shadow-sm: 0 1px 2px rgb(20 38 63 / 8%);
+  --shadow-lg: 0 12px 32px rgb(20 38 63 / 22%);
+  --sidebar-width: 224px;
+
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--gray-900);
+  background: var(--gray-50);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+a {
+  color: var(--blue-600);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+address {
+  font-style: normal;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  background: var(--white);
+  min-height: 34px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--blue-600);
+  outline-offset: 1px;
+}
+
+input[readonly],
+input:disabled,
+select:disabled {
+  background: var(--gray-100);
+  color: var(--gray-500);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.93em;
+}
+
+.muted {
+  color: var(--gray-500);
+}
+
+.small {
+  font-size: 12px;
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.neg {
+  color: var(--red-700);
+}
+
+.break {
+  word-break: break-all;
+}
+
+.prewrap {
+  white-space: pre-wrap;
+}
+
+.plain-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.link {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--blue-600);
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
