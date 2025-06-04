@@ -17,6 +17,8 @@ interface NavSection {
 const NAV: NavSection[] = [
   {
     items: [
+      { to: '/', label: 'Dashboard', end: true },
+      { to: '/orders', label: 'Orders' },
     ],
   },
   {

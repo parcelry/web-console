@@ -2,9 +2,11 @@ import { Route, Routes } from 'react-router-dom'
 import { RequireAuth, RequireRole } from './auth/RequireAuth'
 import { Layout } from './components/Layout'
 import ApiKeys from './pages/ApiKeys'
+import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 import Customers from './pages/admin/Customers'
+import OrdersList from './pages/orders/OrdersList'
 import Products from './pages/products/Products'
 
 export default function App() {
@@ -18,6 +20,8 @@ export default function App() {
           </RequireAuth>
         }
       >
+        <Route index element={<Dashboard />} />
+        <Route path="orders" element={<OrdersList />} />
         <Route path="products" element={<Products />} />
         <Route
           path="api-keys"
