@@ -6,6 +6,7 @@ import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 import Customers from './pages/admin/Customers'
+import NewOrder from './pages/orders/NewOrder'
 import OrderDetail from './pages/orders/OrderDetail'
 import OrdersList from './pages/orders/OrdersList'
 import Products from './pages/products/Products'
@@ -23,6 +24,7 @@ export default function App() {
       >
         <Route index element={<Dashboard />} />
         <Route path="orders" element={<OrdersList />} />
+        <Route path="orders/new" element={<NewOrder />} />
         <Route path="orders/:id" element={<OrderDetail />} />
         <Route path="products" element={<Products />} />
         <Route
