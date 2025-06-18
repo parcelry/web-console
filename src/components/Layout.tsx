@@ -25,6 +25,7 @@ const NAV: NavSection[] = [
     title: 'Catalogue',
     items: [
       { to: '/products', label: 'Products' },
+      { to: '/inventory', label: 'Inventory' },
     ],
   },
   {
