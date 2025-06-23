@@ -1,0 +1,29 @@
+#!/bin/sh
+# Sourced by the nginx image's /docker-entrypoint.sh before the templates in
+# /etc/nginx/templates are rendered. Exports everything default.conf.template
+# needs.
+
+RESOLV_CONF="${RESOLV_CONF:-/etc/resolv.conf}"
+
+: "${CORE_API_UPSTREAM:=core-api:8000}"
+: "${INVENTORY_UPSTREAM:=inventory:8080}"
+: "${SHIPPING_UPSTREAM:=shipping-api:3000}"
+: "${NOTIFICATIONS_UPSTREAM:=notifications-api:8085}"
+: "${NGINX_RESOLVER_VALID:=10s}"
+
+# DNS servers for the `resolver` directive: the container's own, i.e. the
+# cluster DNS in Kubernetes and the embedded DNS (127.0.0.11) on a Docker
+# network. IPv6 addresses need brackets.
+if [ -z "${NGINX_RESOLVER:-}" ] && [ -r "$RESOLV_CONF" ]; then
+    NGINX_RESOLVER=$(awk 'BEGIN { ORS = " " } $1 == "nameserver" { print ($2 ~ /:/) ? "[" $2 "]" : $2 }' "$RESOLV_CONF")
+    NGINX_RESOLVER="${NGINX_RESOLVER% }"
+fi
+if [ -z "${NGINX_RESOLVER:-}" ]; then
+    echo "15-upstreams.envsh: no nameserver in $RESOLV_CONF, falling back to 127.0.0.11" >&2
+    NGINX_RESOLVER=127.0.0.11
+fi
+
+export CORE_API_UPSTREAM INVENTORY_UPSTREAM SHIPPING_UPSTREAM NOTIFICATIONS_UPSTREAM
+export NGINX_RESOLVER NGINX_RESOLVER_VALID
+
+echo "15-upstreams.envsh: resolver=$NGINX_RESOLVER core=$CORE_API_UPSTREAM inventory=$INVENTORY_UPSTREAM shipping=$SHIPPING_UPSTREAM notifications=$NOTIFICATIONS_UPSTREAM"
