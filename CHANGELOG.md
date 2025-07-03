@@ -1,5 +1,14 @@
 # Changelog
 
+## 4.0.0 (2025-07-03)
+
+- Migrated from Create React App to Vite and TypeScript.
+- New typed API client (`src/api`); dashboard, orders, new-order form and
+  inventory rewritten on top of it.
+- Order form shows a live quote and submits with an `Idempotency-Key`.
+- Image is based on `nginx-unprivileged` and listens on 8080 (was 80).
+- API paths moved to `/api/<service>/`; upstreams are configurable via env.
+
 ## 3.2.0 (2025-02-11)
 
 - Inventory: stock table, receive stock and adjustments for staff.
