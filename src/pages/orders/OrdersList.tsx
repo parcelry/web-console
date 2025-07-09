@@ -23,7 +23,7 @@ export default function OrdersList() {
   const offset = Math.max(0, parseInt(params.get('offset') || '0', 10) || 0)
 
   const [search, setSearch] = useState(q)
-  const debouncedSearch = useDebounced(search.trim(), 350)
+  const debouncedSearch = useDebounced(search.trim(), 150)
 
   const update = (changes: Record<string, string | null>) => {
     const next = new URLSearchParams(params)
