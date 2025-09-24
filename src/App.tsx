@@ -11,6 +11,8 @@ import NewOrder from './pages/orders/NewOrder'
 import OrderDetail from './pages/orders/OrderDetail'
 import OrdersList from './pages/orders/OrdersList'
 import Products from './pages/products/Products'
+import ShipmentDetail from './pages/shipments/ShipmentDetail'
+import ShipmentsList from './pages/shipments/ShipmentsList'
 
 export default function App() {
   return (
@@ -27,6 +29,8 @@ export default function App() {
         <Route path="orders" element={<OrdersList />} />
         <Route path="orders/new" element={<NewOrder />} />
         <Route path="orders/:id" element={<OrderDetail />} />
+        <Route path="shipments" element={<ShipmentsList />} />
+        <Route path="shipments/:id" element={<ShipmentDetail />} />
         <Route path="products" element={<Products />} />
         <Route path="inventory" element={<Inventory />} />
         <Route
