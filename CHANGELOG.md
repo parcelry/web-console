@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.1.0 (2025-10-14)
+
+- Shipments list and detail: tracking timeline, label viewer, void (staff).
+
 ## 4.0.0 (2025-07-03)
 
 - Migrated from Create React App to Vite and TypeScript.
