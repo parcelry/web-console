@@ -6,6 +6,7 @@ import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 import Customers from './pages/admin/Customers'
+import Users from './pages/admin/Users'
 import Inventory from './pages/inventory/Inventory'
 import Notifications from './pages/notifications/Notifications'
 import NewOrder from './pages/orders/NewOrder'
@@ -40,6 +41,14 @@ export default function App() {
           element={
             <RequireRole roles={['staff', 'merchant_admin']}>
               <ApiKeys />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="users"
+          element={
+            <RequireRole roles={['staff', 'merchant_admin']}>
+              <Users />
             </RequireRole>
           }
         />

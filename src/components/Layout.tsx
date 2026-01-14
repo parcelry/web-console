@@ -34,6 +34,7 @@ const NAV: NavSection[] = [
     items: [
       { to: '/notifications', label: 'Notifications' },
       { to: '/api-keys', label: 'API keys', roles: ['staff', 'merchant_admin'] },
+      { to: '/users', label: 'Users', roles: ['staff', 'merchant_admin'] },
       { to: '/customers', label: 'Customers', roles: ['staff'] },
     ],
   },
