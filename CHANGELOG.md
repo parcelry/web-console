@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.2.0 (2026-01-22)
+
+- Notifications: webhook subscriptions, delivery log with retry, e-mail
+  preferences, templates (staff).
+- Users page for staff and merchant admins.
+
 ## 4.1.0 (2025-10-14)
 
 - Shipments list and detail: tracking timeline, label viewer, void (staff).
