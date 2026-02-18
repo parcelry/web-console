@@ -61,6 +61,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => controller.abort()
   }, [])
 
+  // Sign out when the token reaches its expiry while the tab is open.
+  const token = user ? getToken() : null
+  useEffect(() => {
+    if (!token) return
+    const claims = decodeJwt(token)
+    if (!claims?.exp) return
+    const ms = claims.exp * 1000 - Date.now()
+    // setTimeout overflows above ~24.8 days
+    const timer = window.setTimeout(
+      () => {
+        clearToken()
+        setLogoutReason('expired')
+        setUser(null)
+      },
+      Math.min(Math.max(ms, 0), 2 ** 31 - 1),
+    )
+    return () => window.clearTimeout(timer)
+  }, [token])
+
   const login = useCallback(async (email: string, password: string) => {
     const response = await core.login(email, password)
     const claims = decodeJwt(response.access_token)
