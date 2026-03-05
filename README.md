@@ -16,7 +16,7 @@ nginx in the production image forwards them to the backend services.
 
 ## Getting started
 
-You need Node 20 (see `.nvmrc`) and the backend services running locally (see
+You need Node 22 (see `.nvmrc`) and the backend services running locally (see
 the `infra` repo for a compose file that starts all of them).
 
 ```sh
