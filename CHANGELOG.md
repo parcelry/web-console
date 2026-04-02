@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.3.0 (2026-04-02)
+
+- Sign out when the token expires while the tab is open.
+- Build and CI on Node 22.
+
 ## 4.2.0 (2026-01-22)
 
 - Notifications: webhook subscriptions, delivery log with retry, e-mail
