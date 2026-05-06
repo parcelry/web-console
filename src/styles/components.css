@@ -352,7 +352,7 @@
 
 .line-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 110px 110px auto;
+  grid-template-columns: minmax(140px, 1fr) 90px 100px auto;
   gap: 10px;
   align-items: end;
 }
@@ -370,7 +370,7 @@
 }
 
 .modal .line-row {
-  grid-template-columns: minmax(0, 1fr) 110px auto;
+  grid-template-columns: minmax(140px, 1fr) 90px auto;
 }
 
 /* key/value list */
