@@ -47,3 +47,17 @@ jobs:
             org.opencontainers.image.revision=${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Smoke test
+        run: |
+          tag="${{ steps.tags.outputs.tags }}"
+          tag="${tag%%,*}"
+          docker run -d --name smoke -p 8080:8080 "$tag"
+          for i in $(seq 1 20); do
+            curl -fsS http://localhost:8080/healthz && break
+            sleep 1
+          done
+          curl -fsS http://localhost:8080/healthz | grep -q '"status":"ok"'
+          curl -fsS http://localhost:8080/orders/some-id | grep -q '<div id="root">'
+          test "$(docker inspect -f '{{.Config.User}}' smoke)" = "101"
+          docker rm -f smoke
