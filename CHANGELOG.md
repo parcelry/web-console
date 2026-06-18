@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.3.1 (2026-06-18)
+
+- Fix: SKU input collapsed in order lines on narrow screens.
+- CI smoke-tests the pushed image.
+
 ## 4.3.0 (2026-04-02)
 
 - Sign out when the token expires while the tab is open.
