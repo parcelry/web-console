@@ -108,7 +108,8 @@ nginx runs as a non-root user (uid 101) and listens on 8080.
 | `NGINX_RESOLVER_VALID`   | `10s`                    | How long a resolved address is cached             |
 
 Upstream names are resolved per request, not at startup, so the container
-starts even if a backend does not exist yet; calls to it answer 502 until it does.
+starts even if a backend does not exist yet; calls to it answer 502 with the
+usual error envelope until it does.
 
 The config is rendered into `/etc/nginx/conf.d` at start-up, so that directory
 and `/tmp` must be writable (mount an `emptyDir` when running with a read-only

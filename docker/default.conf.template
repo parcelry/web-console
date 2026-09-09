@@ -64,6 +64,12 @@ server {
         return 404 '{"error":{"code":"not_found","message":"Unknown API prefix"}}';
     }
 
+    location @upstream_unavailable {
+        default_type application/json;
+        add_header Cache-Control "no-store" always;
+        return 502 '{"error":{"code":"upstream_unavailable","message":"The service is temporarily unavailable."}}';
+    }
+
     # Fingerprinted build output.
     location /assets/ {
         include /etc/nginx/snippets/security-headers.conf;
