@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.4.0 (2026-09-15)
+
+- Image: nginx answers a JSON 502 in the usual error envelope when a backend
+  is down or not resolvable, instead of an HTML error page.
+
 ## 4.3.1 (2026-06-18)
 
 - Fix: SKU input collapsed in order lines on narrow screens.
