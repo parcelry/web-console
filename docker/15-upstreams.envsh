@@ -23,6 +23,40 @@ if [ -z "${NGINX_RESOLVER:-}" ]; then
     NGINX_RESOLVER=127.0.0.11
 fi
 
+# nginx's resolver ignores the `search` list in resolv.conf, so a short
+# Kubernetes service name ("core-api") would never resolve. Append the pod's
+# <namespace>.svc.<cluster domain> search domain to single-label hosts.
+# Set UPSTREAM_DNS_SUFFIX (may be empty) to override.
+if [ -z "${UPSTREAM_DNS_SUFFIX+set}" ]; then
+    UPSTREAM_DNS_SUFFIX=""
+    if [ -r "$RESOLV_CONF" ]; then
+        UPSTREAM_DNS_SUFFIX=$(awk '$1 == "search" { for (i = 2; i <= NF; i++) if ($i ~ /\.svc\./) { print $i; exit } }' "$RESOLV_CONF")
+    fi
+fi
+UPSTREAM_DNS_SUFFIX="${UPSTREAM_DNS_SUFFIX#.}"
+UPSTREAM_DNS_SUFFIX="${UPSTREAM_DNS_SUFFIX%.}"
+
+qualify_upstream() {
+    case "$1" in
+        \[*) echo "$1"; return ;; # IPv6 literal
+    esac
+    _host="${1%%:*}"
+    _port=""
+    case "$1" in
+        *:*) _port=":${1##*:}" ;;
+    esac
+    case "$_host" in
+        *.* | localhost) ;;
+        *) [ -n "$UPSTREAM_DNS_SUFFIX" ] && _host="$_host.$UPSTREAM_DNS_SUFFIX" ;;
+    esac
+    echo "$_host$_port"
+}
+
+CORE_API_UPSTREAM=$(qualify_upstream "$CORE_API_UPSTREAM")
+INVENTORY_UPSTREAM=$(qualify_upstream "$INVENTORY_UPSTREAM")
+SHIPPING_UPSTREAM=$(qualify_upstream "$SHIPPING_UPSTREAM")
+NOTIFICATIONS_UPSTREAM=$(qualify_upstream "$NOTIFICATIONS_UPSTREAM")
+
 export CORE_API_UPSTREAM INVENTORY_UPSTREAM SHIPPING_UPSTREAM NOTIFICATIONS_UPSTREAM
 export NGINX_RESOLVER NGINX_RESOLVER_VALID
 

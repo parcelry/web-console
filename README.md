@@ -106,10 +106,16 @@ nginx runs as a non-root user (uid 101) and listens on 8080.
 | `NOTIFICATIONS_UPSTREAM` | `notifications-api:8085` | `host:port`                                       |
 | `NGINX_RESOLVER`         | from `/etc/resolv.conf`  | DNS server(s) nginx uses to resolve the upstreams |
 | `NGINX_RESOLVER_VALID`   | `10s`                    | How long a resolved address is cached             |
+| `UPSTREAM_DNS_SUFFIX`    | from `/etc/resolv.conf`  | Appended to upstream hosts without a dot          |
 
 Upstream names are resolved per request, not at startup, so the container
 starts even if a backend does not exist yet; calls to it answer 502 with the
 usual error envelope until it does.
+
+nginx does not apply the `search` domains from `/etc/resolv.conf`. In
+Kubernetes a short service name such as `core-api` is therefore expanded with
+the pod's `<namespace>.svc.<cluster-domain>` search domain at start-up. Use a
+fully qualified name for a service in another namespace.
 
 The config is rendered into `/etc/nginx/conf.d` at start-up, so that directory
 and `/tmp` must be writable (mount an `emptyDir` when running with a read-only
