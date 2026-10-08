@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.5.0 (2026-10-08)
+
+- Image: short upstream names (`core-api:8000`) now resolve in Kubernetes;
+  the pod's search domain is appended at start-up. See README.
+
 ## 4.4.0 (2026-09-15)
 
 - Image: nginx answers a JSON 502 in the usual error envelope when a backend
