@@ -24,6 +24,8 @@ const TONES: Record<string, Tone> = {
   // misc
   active: 'success',
   inactive: 'neutral',
+  suspended: 'warning',
+  disabled: 'neutral',
 }
 
 export function statusTone(status: string): Tone {
