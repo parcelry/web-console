@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.6.0 (2026-11-24)
+
+- Badges for suspended customers and disabled users.
+- Dependency updates (react-router, axios, typescript-eslint).
+
 ## 4.5.0 (2026-10-08)
 
 - Image: short upstream names (`core-api:8000`) now resolve in Kubernetes;
