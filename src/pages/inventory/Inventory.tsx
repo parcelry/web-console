@@ -237,6 +237,7 @@ const MOVEMENT_LABELS: Record<string, string> = {
   reserve: 'Reserved',
   release: 'Released',
   commit: 'Shipped',
+  restock: 'Returned to stock',
 }
 
 function MovementsTable({ sku, customerId, isStaff }: { sku: string; customerId: string; isStaff: boolean }) {
